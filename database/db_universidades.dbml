@@ -1,0 +1,49 @@
+Enum regionEnum {
+    'Norte'
+    'Nordeste'
+    'Centro-Oeste'
+    'Sudeste'
+    'Sul'
+}
+
+Table universities {
+    code varchar(15) [pk]
+    name varchar(255)
+    acronym varchar(20)
+    public bool
+    cityCode varchar(15) [not null, ref:> cities.code]
+}
+
+Table campuses {
+    id integer [pk]
+    universityCode varchar(15) [not null, ref: > universities.code]
+    cityCode varchar(15) [not null, ref:> cities.code]
+}
+
+Table courses {
+    code varchar(15) [pk]
+    nome varchar(255) [not null]
+    presential bool
+
+    campusId [not null, ref: > campuses.id]
+}
+
+Table cities {
+    code varchar(15) [pk]
+    stateCode varchar(15) [not null, ref:> states.code]
+    name varchar(255)
+    capital bool
+
+    latitude double
+    longitude double
+}
+
+Table states {
+    code varchar(15) [pk]
+    name varchar(255)
+    abbreviation char(2) [unique]
+    region regionEnum
+
+    latitude double
+    longitude double
+}

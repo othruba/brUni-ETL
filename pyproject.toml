@@ -1,0 +1,11 @@
+[project]
+name = "brUni-ETL"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0.1",
+    "psycopg[binary]>=3.3.3",
+    "pyarrow>=23.0.1",
+]
